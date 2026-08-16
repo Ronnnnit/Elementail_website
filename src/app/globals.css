@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --color-moonlight: #f8f6ff;
+  --color-panel: #ffffff;
+  --color-violet-primary: #7c3aed;
+  --color-violet-dark: #1e1b4b;
+  --color-lavender-accent: #8b5cf6;
+  --color-lavender-light: #f3effe;
+  --color-lavender-glow: rgba(124, 58, 237, 0.15);
+
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-cursive: var(--font-caveat), cursive;
+}
+
+:root {
+  --bg-moonlight: #f8f6ff;
+  --bg-panel: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(124, 58, 237, 0.15);
+  --text-dark: #1e1b4b;
+  --text-body: #4c1d95;
+  --text-muted: #6b7280;
+  --accent-purple: #7c3aed;
+  --accent-lavender: #8b5cf6;
+  color-scheme: light;
+  background-color: #f8f6ff;
+}
+
+html, body {
+  background-color: #f8f6ff;
+  color: #1e1b4b;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f3effe;
+}
+::-webkit-scrollbar-thumb {
+  background: #c4b5fd;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+/* Typography Classes */
+.font-display {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.font-cursive {
+  font-family: var(--font-caveat), cursive;
+}
+
+/* Glassmorphism & Card Glow Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 58, 237, 0.16);
+  box-shadow: 0 15px 45px 0 rgba(124, 58, 237, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 20px 50px 0 rgba(124, 58, 237, 0.18), 0 0 25px rgba(139, 92, 246, 0.12);
+}
+
+/* Physical Liquid Water Droplet Glass System */
+@keyframes water-droplet-wobble {
+  0%, 100% {
+    transform: scale(1);
+  }
+  33% {
+    transform: scale(1.008, 0.992);
+  }
+  66% {
+    transform: scale(0.994, 1.006);
+  }
+}
+
+.real-water-droplet {
+  /* Water Drop Convex Translucency & Caustic Highlights */
+  background: 
+    /* Specular Water Drop Convex Glint (Top-Left Bright Bubble Shine) */
+    radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.6) 12%, rgba(255, 255, 255, 0.1) 32%, transparent 60%),
+    /* Secondary Caustic Light Focal Spotlight (Bottom-Right Reflection) */
+    radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.75) 0%, rgba(192, 132, 252, 0.35) 25%, transparent 55%),
+    /* Fluid Translucent Gradient */
+    linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(243, 239, 254, 0.4) 45%, rgba(255, 255, 255, 0.7) 100%);
+  backdrop-filter: blur(30px) saturate(260%) brightness(108%) contrast(108%);
+  -webkit-backdrop-filter: blur(30px) saturate(260%) brightness(108%) contrast(108%);
+  
+  /* Convex Water Drop 3D Specular Borders */
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    /* Wet Meniscus Specular Rim Light (Top & Left Inner Specular Edge) */
+    inset 3px 3.5px 4px 0 rgba(255, 255, 255, 0.98),
+    /* Deep Water Drop Refraction Shadow (Bottom & Right Inner Refraction) */
+    inset -3px -3.5px 5px 0 rgba(67, 26, 133, 0.28),
+    /* Inner Diffuse Water Glow */
+    inset 0 0 25px 0 rgba(255, 255, 255, 0.65),
+    /* Water Drop Contact Drop Shadow Cast on Surface */
+    0 22px 50px -10px rgba(23, 15, 60, 0.28),
+    /* Hydro Violet Prism Glow Rim */
+    0 0 40px 0 rgba(168, 85, 247, 0.32);
+  
+  position: relative;
+  animation: water-droplet-wobble 7s ease-in-out infinite;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Water Drop Lens Top Convex Shine Overlay */
+.real-water-droplet::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 3%;
+  right: 3%;
+  height: 48%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.2) 70%,
+    transparent 100%
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Surface Tension Prismatic Edge Rim */
+.real-water-droplet::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(192, 132, 252, 0.65) 35%,
+    rgba(255, 255, 255, 0.4) 70%,
+    rgba(124, 58, 237, 0.65) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.real-water-droplet-scrolled {
+  background: 
+    radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.65) 12%, rgba(255, 255, 255, 0.15) 32%, transparent 60%),
+    radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.8) 0%, rgba(192, 132, 252, 0.4) 25%, transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(243, 239, 254, 0.55) 45%, rgba(255, 255, 255, 0.8) 100%);
+  backdrop-filter: blur(36px) saturate(280%) brightness(110%) contrast(110%);
+  -webkit-backdrop-filter: blur(36px) saturate(280%) brightness(110%) contrast(110%);
+  box-shadow: 
+    inset 3px 3.5px 4.5px 0 rgba(255, 255, 255, 1),
+    inset -3.5px -4px 6px 0 rgba(67, 26, 133, 0.35),
+    inset 0 0 30px 0 rgba(255, 255, 255, 0.75),
+    0 28px 60px -8px rgba(23, 15, 60, 0.32),
+    0 0 45px 0 rgba(168, 85, 247, 0.4);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #2e1065 0%, #7c3aed 60%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-btn {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glow-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #7c3aed, #9333ea, #a855f7);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.5;
+  filter: blur(10px);
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.glow-btn:hover::before {
+  opacity: 0.9;
+  filter: blur(16px);
+}
+
+/* Marquee infinite animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Perspective 3D */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Reduced Motion Safety Accessibility Pass */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .real-water-droplet {
+    animation: none !important;
+  }
+
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .perspective-1000 {
+    perspective: none !important;
+  }
+
+  .transform-style-3d {
+    transform-style: flat !important;
+  }
+}
